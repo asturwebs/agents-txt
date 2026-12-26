@@ -110,7 +110,9 @@ if terms is not None:
         errors.append("'terms' must be a mapping")
     else:
         for field in ("allowed", "denied"):
-            if field in terms and not isinstance(terms[field], list):
+            if field not in terms:
+                errors.append(f"terms.{field} is required")
+            elif not isinstance(terms[field], list):
                 errors.append(f"terms.{field} must be a list")
         usage = terms.get("data_usage")
         if usage is not None:
