@@ -60,7 +60,7 @@ fi
 if command -v npx &>/dev/null; then
   echo ""
   echo "Running ajv-cli validation..."
-  if npx ajv-cli validate -s "$SCHEMA" -d "$TMPFILE" 2>&1; then
+  if npx --yes -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s "$SCHEMA" -d "$TMPFILE" 2>&1; then
     echo ""
     echo "PASS: $URL is valid agents.txt v2.0"
   else

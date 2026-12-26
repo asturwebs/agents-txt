@@ -150,7 +150,7 @@ Se pueden hacer sobreescripciones por agente mediante el array `agents[].data_us
 
 ```bash
 # Con ajv-cli
-npx ajv-cli validate -s json-schema.json -d tu-respuesta-api.json
+npx -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s json-schema.json -d tu-respuesta-api.json
 
 # Con el script incluido
 ./tools/validate.sh https://ejemplo.com/api/agents

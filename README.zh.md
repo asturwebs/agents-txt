@@ -141,7 +141,7 @@ api_schema:
 
 ```bash
 # 使用 ajv-cli
-npx ajv-cli validate -s json-schema.json -d your-api-response.json
+npx -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s json-schema.json -d your-api-response.json
 
 # 使用内置验证脚本
 ./tools/validate.sh https://example.com/api/agents

@@ -150,7 +150,7 @@ Per-agent overrides are available via `agents[].data_usage` array (values: `answ
 
 ```bash
 # Using ajv-cli
-npx ajv-cli validate -s json-schema.json -d your-api-response.json
+npx -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s json-schema.json -d your-api-response.json
 
 # Using the included validator script
 ./tools/validate.sh https://example.com/api/agents

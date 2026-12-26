@@ -43,7 +43,7 @@ A change to one format must be reflected in the other. The schema wins on field 
 ./tools/validate.sh https://example.com/api/agents
 
 # Direct schema validation
-npx ajv-cli validate -s json-schema.json -d response.json
+npx -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s json-schema.json -d response.json
 ```
 
 Requirements: bash, curl, python3 (PyYAML for Markdown validation), optionally npx (full ajv validation).
